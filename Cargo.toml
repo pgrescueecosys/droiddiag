@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["droiddiag", "droiddiag-gui"]
+
+[profile.release]
+strip = true
+lto = "thin"

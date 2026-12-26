@@ -1,0 +1,11 @@
+/target
+# programmes compilés : à joindre à une « release », pas au dépôt
+/windows
+# données d'un téléphone (numéro de série, liste des applis) : ne jamais publier
+droiddiag-data/
+journal-*.txt
+etat-*.txt
+rapport-*.txt
+releve-*.txt
+apk/
+*.apk

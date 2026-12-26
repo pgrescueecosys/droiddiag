@@ -1,0 +1,62 @@
+//! Langue de l'interface : français ou anglais. Chaque texte est écrit dans les deux langues au
+//! même endroit (`fr_en` et `tr!`), pour que l'une ne soit pas oubliée quand l'autre change.
+//! Les fichiers et leur contenu ne changent pas de nom : un dossier sert dans les deux langues.
+use crate::store::Store;
+use std::sync::atomic::{AtomicBool, Ordering};
+
+static ENGLISH: AtomicBool = AtomicBool::new(false);
+
+pub fn english() -> bool {
+    ENGLISH.load(Ordering::Relaxed)
+}
+
+pub fn set(english: bool) {
+    ENGLISH.store(english, Ordering::Relaxed);
+}
+
+/// Texte sans paramètre.
+pub fn fr_en(fr: &'static str, en: &'static str) -> &'static str {
+    if english() { en } else { fr }
+}
+
+/// Comme `format!`, avec un modèle par langue.
+#[macro_export]
+macro_rules! tr {
+    ($fr:literal, $en:literal $(, $a:expr)* $(,)?) => {
+        if $crate::lang::english() { format!($en $(, $a)*) } else { format!($fr $(, $a)*) }
+    };
+}
+
+/// Au lancement : `--lang fr|en`, sinon le choix enregistré, sinon la langue du système.
+pub fn start() -> Result<(), String> {
+    set(system() != "fr");
+    let l: Vec<String> = std::env::args_os().skip(1).map(|a| a.to_string_lossy().into_owned()).collect();
+    let after = |o: &str| l.iter().position(|a| a == o).map(|n| l.get(n + 1).cloned().unwrap_or_default());
+    let lang = after("--lang").or_else(|| Store::new(after("--dir").map(Into::into)).setting("lang").filter(|v| v == "fr" || v == "en"));
+    match lang.as_deref() {
+        Some("fr") => set(false),
+        Some("en") => set(true),
+        Some(_) => return Err(fr_en("--lang accepte « fr » ou « en »", "--lang accepts “fr” or “en”").into()),
+        None => {}
+    }
+    Ok(())
+}
+
+#[cfg(windows)]
+fn system() -> &'static str {
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetUserDefaultUILanguage() -> u16;
+    }
+    // SAFETY: sans paramètre ni effet
+    let id = unsafe { GetUserDefaultUILanguage() };
+    // les dix bits bas donnent la langue, sans le pays ; 0x0c : français
+    if id & 0x3ff == 0x0c { "fr" } else { "en" }
+}
+
+#[cfg(not(windows))]
+fn system() -> &'static str {
+    let var = |n: &str| std::env::var(n).ok().filter(|v| !v.is_empty());
+    let l = var("LC_ALL").or_else(|| var("LC_MESSAGES")).or_else(|| var("LANG")).unwrap_or_default();
+    if l.starts_with("fr") { "fr" } else { "en" }
+}

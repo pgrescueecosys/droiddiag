@@ -1,0 +1,153 @@
+# paquet | avis | raison en français
+# avis : lot1, lot2, voir, laisser, protege
+com.miui.msa.global|lot1|Affiche les publicités dans les applis Xiaomi et étudie l'usage pour les cibler.
+com.miui.analytics|lot1|Collecte de statistiques d'usage pour Xiaomi.
+com.miui.misightservice|lot1|Télémétrie et diagnostics envoyés à Xiaomi.
+com.miui.bugreport|lot1|Envoi de rapports de bugs à Xiaomi.
+com.miui.miservice|lot1|« Services et commentaires » : assistance et retours envoyés à Xiaomi.
+com.facebook.appmanager|lot1|Service Facebook préinstallé qui met à jour les applis Facebook.
+com.facebook.services|lot1|Service Facebook préinstallé, inutile sans appli Facebook.
+com.facebook.system|lot1|Installeur Facebook préinstallé.
+com.xiaomi.glgm|lot1|Portail de jeux Xiaomi.
+com.xiaomi.payment|lot1|Ancien service de paiement et crédit Xiaomi. Sans rapport avec Google Wallet.
+com.micredit.in|lot1|Crédit Xiaomi, destiné à l'Inde.
+com.mi.globalbrowser|lot1|Navigateur Xiaomi, connu pour collecter la navigation. Garder un autre navigateur (Firefox, Chrome).
+com.miui.hybrid|lot1|« Quick Apps » : mini-applis avec publicité et pistage.
+com.miui.hybrid.accessory|lot1|Complément de « Quick Apps ».
+com.miui.wmsvc|lot1|Service lié à « Quick Apps » : lit l'identifiant publicitaire.
+com.miui.yellowpage|lot1|Annuaire d'entreprises fourni par des partenaires de Xiaomi.
+com.miui.android.fashiongallery|lot1|« Carrousel » : images et contenus promotionnels sur l'écran verrouillé.
+com.opera.preinstall|lot1|Marqueur publicitaire de la préinstallation d'Opera. Ne touche pas à Opera.
+com.amazon.appmanager|lot1|Service Amazon préinstallé.
+com.ebay.carrier|lot1|Marqueur eBay préinstallé. Ne touche pas à l'appli eBay.
+com.aura.oobe.deutsche|lot1|Suggestions d'applis d'un opérateur allemand.
+com.aura.oobe.vodafone|lot1|Suggestions d'applis Vodafone.
+com.orange.aura.oobe|lot1|Suggestions d'applis Orange.
+com.orange.update|lot1|Mise à jour des applis préinstallées d'Orange. Ne touche pas aux applis de compte Orange et Sosh.
+com.altice.android.myapps|lot1|Suggestions d'applis SFR/Altice.
+com.sfr.android.sfrjeux|lot1|Jeux SFR.
+com.dti.bouyguestelecom|lot1|Installation d'applis par Bouygues, avec publicité.
+com.dti.telefonica|lot1|Installation d'applis par O2/Telefonica.
+com.ironsource.appcloud.oobe.hutchison|lot1|Suggestions d'applis par une régie publicitaire.
+de.telekom.tsc|lot1|Service de l'opérateur Deutsche Telekom.
+com.miui.daemon|lot2|Service Xiaomi qui collecte des données d'usage. En fond en permanence.
+com.miui.player|lot2|Mi Musique. À garder seulement si tu écoutes ta musique avec.
+com.miui.videoplayer|lot2|Mi Vidéo, avec publicités. Prévoir un autre lecteur, VLC par exemple.
+com.mi.globalminusscreen|lot2|Page de widgets à gauche de l'écran d'accueil.
+com.miui.phrase|lot2|« Phrases fréquentes » dans le menu de collage.
+com.miui.touchassistant|lot2|« Quick Ball », le bouton flottant de raccourcis.
+com.xiaomi.simactivate.service|lot2|Active la SIM auprès de Xiaomi par SMS international. Sert à certaines fonctions du compte Mi.
+com.xiaomi.barrage|lot2|Notifications défilantes pendant les jeux.
+com.xiaomi.mircs|lot2|Messagerie Xiaomi inutilisée.
+com.google.android.apps.podcasts|lot2|Google Podcasts, service arrêté par Google en 2024.
+com.miui.cleaner|voir|Nettoyeur, ouvert depuis l'appli Sécurité.
+com.xiaomi.mipicks|voir|GetApps, le magasin Xiaomi. Il envoie des publicités, mais met aussi à jour des applis Xiaomi (Notes, Météo...).
+com.miui.backup|voir|Sauvegarde locale du téléphone. À garder au moins jusqu'à la fin du débloat.
+com.miui.micloudsync|voir|Synchronisation Xiaomi Cloud. Inutile si tu n'utilises pas ce cloud.
+com.miui.cloudservice|voir|Xiaomi Cloud. Inutile si tu n'utilises pas ce cloud.
+com.miui.cloudbackup|voir|Sauvegarde Xiaomi Cloud. Inutile si tu n'utilises pas ce cloud.
+com.miui.notes|voir|Notes Xiaomi. Vérifier d'abord que rien d'utile n'y est rangé.
+com.miui.weather2|voir|Météo Xiaomi, avec son widget.
+com.miui.calculator|voir|Calculatrice.
+com.miui.compass|voir|Boussole.
+com.miui.screenrecorder|voir|Enregistreur d'écran.
+com.xiaomi.scanner|voir|Lecteur de QR codes Xiaomi. L'appareil photo peut en dépendre.
+com.miui.qr|voir|Lecteur de QR codes.
+com.xiaomi.midrop|voir|ShareMe : envoi de fichiers entre téléphones.
+com.mi.healthglobal|voir|Mi Santé : pas, sommeil.
+com.mi.global.shop|voir|Boutique Xiaomi.
+com.mi.global.bbs|voir|Forum Xiaomi Community.
+com.xiaomi.smarthome|voir|Mi Home : objets connectés Xiaomi.
+com.duokan.phone.remotecontroller|voir|Télécommande infrarouge.
+cn.wps.xiaomi.abroad.lite|voir|Visionneuse de documents Xiaomi (WPS).
+cn.wps.moffice_eng|voir|Suite bureautique WPS.
+com.caf.fmradio|voir|Radio FM.
+com.miui.fmservice|voir|Service de la radio FM.
+com.xiaomi.mirror|voir|Liaison du téléphone avec un PC ou une tablette Xiaomi.
+com.miui.vsimcore|voir|SIM virtuelle Xiaomi pour l'étranger.
+com.xiaomi.aiasst.vision|voir|Assistant d'appel par IA.
+com.miui.accessibility|voir|Fonctions d'accessibilité Xiaomi.
+com.google.android.accessibility.switchaccess|voir|Accessibilité : commande par contacteurs.
+com.google.android.gm|voir|Gmail.
+com.google.android.apps.maps|voir|Google Maps.
+com.google.android.calendar|voir|Google Agenda.
+com.google.android.youtube|voir|YouTube.
+com.google.android.apps.youtube.music|voir|YouTube Music.
+com.google.android.apps.docs|voir|Google Drive.
+com.google.android.apps.photos|voir|Google Photos. Attention si tes photos y sont sauvegardées.
+com.google.android.videos|voir|Google TV.
+com.google.android.apps.tachyon|voir|Google Meet : appels vidéo.
+com.google.android.apps.magazines|voir|Google Actualités.
+com.google.android.apps.subscriptions.red|voir|Google One : stockage Google.
+com.google.android.apps.googleassistant|voir|Raccourci de Google Assistant.
+com.google.android.apps.bard|voir|Gemini.
+com.google.android.apps.adm|voir|Localiser mon appareil. Utile en cas de perte.
+com.google.android.apps.chromecast.app|voir|Google Home.
+com.google.android.apps.nbu.files|voir|Files by Google : gestionnaire de fichiers.
+com.google.ar.lens|voir|Google Lens.
+com.google.ar.core|voir|Réalité augmentée, pour les applis qui s'en servent.
+com.google.android.as|voir|Fonctions « intelligentes » d'Android : suggestions, copie de texte, sous-titres.
+com.android.hotwordenrollment.okgoogle|voir|Détection de « OK Google ».
+com.android.hotwordenrollment.xgoogle|voir|Détection de « OK Google ».
+com.block.puzzle.game.hippo.mi|voir|Jeu préinstallé par Xiaomi.
+com.sukhavati.gotoplaying.bubble.BubbleShooter.mint|voir|Jeu préinstallé par Xiaomi.
+com.logame.eliminateintruder3d|voir|Jeu préinstallé par Xiaomi.
+com.google.android.apps.healthdata|laisser|Santé Connect : d'autres applis peuvent s'en servir.
+com.google.android.gms.supervision|laisser|Contrôle parental Google.
+com.google.android.apps.restore|laisser|Restauration Google, utile au changement de téléphone.
+com.google.android.as.oss|laisser|Va avec les fonctions « intelligentes » d'Android.
+com.google.android.adservices.api|laisser|Composant système publicitaire de Google. À régler dans Paramètres > Google > Annonces.
+com.google.mainline.adservices|laisser|Module système de Google, effet du retrait mal connu.
+com.google.android.ondevicepersonalization.services|laisser|Module système de Google, effet du retrait mal connu.
+com.google.android.federatedcompute|laisser|Module système de Google, effet du retrait mal connu.
+com.google.android.feedback|laisser|Rapports de plantage, ne tourne pas tout seul.
+com.qualcomm.location|laisser|Service de position Qualcomm. Il parle au fabricant, mais y toucher peut gêner le GPS.
+com.xiaomi.trustservice|laisser|Sécurité et biométrie : ne pas y toucher avec une appli bancaire.
+org.ifaa.aidl.manager|laisser|Biométrie pour paiements chinois : inactif ici, prudence avec une appli bancaire.
+com.tencent.soter.soterserver|laisser|Biométrie pour WeChat : inactif ici, prudence avec une appli bancaire.
+org.mipay.android.manager|laisser|Paiement Xiaomi : inactif ici, prudence avec une appli bancaire.
+com.xiaomi.xmsfkeeper|laisser|Va avec le service de notifications Xiaomi.
+com.wdstechnology.android.kryten|laisser|Réglages réseau envoyés par l'opérateur (MMS, données).
+com.mediatek.gbaservice|laisser|Authentification par la SIM auprès de l'opérateur.
+com.qualcomm.qti.uimGbaApp|laisser|Authentification par la SIM auprès de l'opérateur.
+com.qualcomm.qti.uim|laisser|Service lié à la carte SIM.
+com.qualcomm.qti.remoteSimlockAuth|laisser|Service lié au verrouillage opérateur de la SIM.
+com.qualcomm.uimremoteclient|laisser|Service lié à la carte SIM.
+com.qualcomm.uimremoteserver|laisser|Service lié à la carte SIM.
+com.qualcomm.atfwd|laisser|Dialogue avec le modem.
+com.qualcomm.qti.xrcb|laisser|Lié aux alertes d'urgence selon UAD-NG.
+com.qualcomm.qti.ims|laisser|Réglages d'appels 4G (VoLTE).
+com.qualcomm.qti.callfeaturessetting|laisser|Renvoi et signal d'appel.
+com.android.traceur|laisser|Outil de développeur, inactif.
+com.android.egg|laisser|Le petit jeu caché d'Android. Aucun gain.
+com.boursorama.android.clients|protege|Banque.
+com.caisseepargne.android.mobilebanking|protege|Banque.
+com.cic_prod.bad|protege|Banque.
+com.cm_prod.bad|protege|Banque.
+com.fortuneo.android|protege|Banque.
+com.fpe.comptenickel|protege|Banque.
+com.fullsix.android.labanquepostale.accountaccess|protege|Banque.
+com.lydia|protege|Banque.
+com.mona_prod.bad|protege|Banque.
+com.revolut.revolut|protege|Banque.
+de.number26.android|protege|Banque.
+fr.banquepopulaire.cyberplus|protege|Banque.
+fr.bnpp.digitalbanking|protege|Banque.
+fr.bred.fr|protege|Banque.
+fr.creditagricole.androidapp|protege|Banque.
+fr.lcl.android.customerarea|protege|Banque.
+mobi.societegenerale.mobile.lappli|protege|Banque.
+net.bnpparibas.mescomptes|protege|Banque.
+com.google.android.apps.walletnfcrel|protege|Google Wallet : paiement sans contact.
+com.lydia.app|protege|Paiement.
+com.paypal.android.p2pmobile|protege|Paiement.
+fr.cnamts.it.activity|protege|Compte ameli : Assurance maladie.
+fr.gouv.finances.smartphone.android|protege|Impôts.
+fr.gouv.franceidentite|protege|Identité numérique.
+fr.laposte.idn|protege|Identité numérique.
+com.orange.mysosh|protege|Compte de ton opérateur.
+com.orange.orangeetmoi|protege|Compte de ton opérateur.
+com.sfr.android.moncompte|protege|Compte de ton opérateur.
+com.sfr.android.redmoncompte|protege|Compte de ton opérateur.
+fr.bouyguestelecom.ecm.android|protege|Compte de ton opérateur.
+fr.free.moncomptefree|protege|Compte de ton opérateur.
