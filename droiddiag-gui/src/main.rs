@@ -47,7 +47,18 @@ fn main() -> eframe::Result {
         ..Default::default()
     };
     let title = title();
-    eframe::run_native(&title, opts, Box::new(|_cc| Ok(Box::new(App::from_args()))))
+    eframe::run_native(&title, opts, Box::new(|cc| {
+        #[cfg(target_os = "macos")]
+        if let Ok(data) = std::fs::read("/System/Library/Fonts/SFNS.ttf") {
+            let mut fonts = egui::FontDefinitions::default();
+            fonts.font_data.insert("system".into(), Arc::new(egui::FontData::from_owned(data)));
+            fonts.families.get_mut(&egui::FontFamily::Proportional).unwrap().insert(0, "system".into());
+            cc.egui_ctx.set_fonts(fonts);
+        }
+        #[cfg(not(target_os = "macos"))]
+        let _ = cc;
+        Ok(Box::new(App::from_args()))
+    }))
 }
 
 fn title() -> String {
@@ -882,15 +893,13 @@ impl App {
                 self.tick(i, kind, on);
             }
             let sel = self.sel.as_deref() == Some(&i.pkg);
-            // sur la ligne choisie, le gris serait illisible
-            let text = if sel { ui.visuals().strong_text_color() } else { ui.visuals().text_color() };
-            let weak = if sel { text } else { ui.visuals().weak_text_color() };
-            let font = egui::TextStyle::Button.resolve(ui.style());
+            let text = if sel { Color32::WHITE } else if ui.visuals().dark_mode { Color32::WHITE } else { Color32::BLACK };
+            let font = egui::TextStyle::Body.resolve(ui.style());
             let mut job = egui::text::LayoutJob::default();
             let fmt = |c| egui::TextFormat { font_id: font.clone(), color: c, ..Default::default() };
-            job.append(&i.pkg, 0.0, fmt(color(i, text, weak)));
-            job.append(&summary(i), 12.0, fmt(weak.lerp_to_gamma(text, 0.45)));
-            if ui.add(egui::Button::selectable(sel, job).truncate()).clicked() {
+            job.append(&i.pkg, 0.0, fmt(text));
+            job.append(&summary(i), 12.0, fmt(text));
+            if row_button(ui, sel, job).clicked() {
                 self.sel = Some(i.pkg.clone());
             }
         });
@@ -1545,7 +1554,8 @@ impl eframe::App for App {
             egui::Panel::bottom("bas").show(ui, |ui| self.bottom(ui, &d));
             let rows = self.rows(&d.report);
             self.keys(ui.ctx(), &d, &rows);
-            egui::Panel::left("liste").resizable(true).default_size(580.0).show(ui, |ui| self.list(ui, &d, &rows));
+            let list_bg = if ui.visuals().dark_mode { ui.visuals().extreme_bg_color } else { Color32::WHITE };
+            egui::Panel::left("liste").frame(egui::Frame::new().fill(list_bg).inner_margin(8.0)).resizable(true).default_size(580.0).show(ui, |ui| self.list(ui, &d, &rows));
             // part de hauteur réglable à la souris, gardée quand la fenêtre change et au lancement suivant
             let h = ui.available_height();
             let got = egui::Panel::bottom(egui::Id::unique(("actions", h as i32))).resizable(true).default_size(h * self.split).min_size(150.0).show(ui, |ui| self.actions(ui, &d)).response.rect.height();
@@ -1568,18 +1578,22 @@ impl eframe::App for App {
     }
 }
 
+fn row_button(ui: &mut egui::Ui, sel: bool, job: egui::text::LayoutJob) -> egui::Response {
+    let fill = if sel { Color32::from_rgb(0, 122, 255) } else { Color32::TRANSPARENT };
+    ui.scope(|ui| {
+        let widgets = &mut ui.visuals_mut().widgets;
+        widgets.inactive.bg_stroke = egui::Stroke::NONE;
+        widgets.hovered.bg_stroke = egui::Stroke::NONE;
+        widgets.active.bg_stroke = egui::Stroke::NONE;
+        ui.add(egui::Button::selectable(sel, job).fill(fill).stroke(egui::Stroke::NONE).corner_radius(0).truncate())
+    }).inner
+}
+
 fn matches_filter(i: &Item, f: &str) -> bool {
     let has = |s: &str| s.to_lowercase().contains(f);
     f.is_empty() || has(&i.pkg) || has(&i.advice.why) || i.advice.uad.as_ref().is_some_and(|(_, t)| has(t)) || i.roles.iter().any(|r| has(r))
 }
 
-fn color(i: &Item, text: Color32, weak: Color32) -> Color32 {
-    match i.group {
-        Group::First => ORANGE,
-        Group::Off | Group::System | Group::Never | Group::Leave => weak,
-        _ => text,
-    }
-}
 
 /// Ce que l'on peut faire d'une appli, dans l'ordre à proposer.
 fn kinds(r: &Report, i: &Item) -> Vec<Kind> {
@@ -1667,4 +1681,32 @@ fn open_folder(dir: &std::path::Path) -> Result<(), String> {
     let mut c = std::process::Command::new(prog).arg(dir).spawn().map_err(|e| tr!("ouverture impossible ({e}) : {}", "cannot open ({e}): {}", dir.display()))?;
     std::thread::spawn(move || c.wait());
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn row_text_does_not_move_on_hover() {
+        let ctx = egui::Context::default();
+        let render = |pos: egui::Pos2| {
+            let input = egui::RawInput { events: vec![egui::Event::PointerMoved(pos)], ..Default::default() };
+            ctx.run_ui(input, |ui| {
+                let mut job = egui::text::LayoutJob::default();
+                job.append("Google Drive", 0.0, egui::TextFormat::default());
+                row_button(ui, false, job);
+            })
+        };
+        let text_pos = |mut output: egui::FullOutput| {
+            output.textures_delta.clear();
+            output.shapes.into_iter().find_map(|s| match s.shape {
+                egui::Shape::Text(text) => Some(text.pos),
+                _ => None,
+            }).unwrap()
+        };
+        let unhovered = text_pos(render(egui::pos2(300.0, 300.0)));
+        let hovered = text_pos(render(egui::pos2(20.0, 20.0)));
+        assert_eq!(unhovered, hovered);
+    }
 }
