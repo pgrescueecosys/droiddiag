@@ -1664,7 +1664,12 @@ fn file_name(p: &std::path::Path) -> String {
 fn open_folder(dir: &std::path::Path) -> Result<(), String> {
     std::fs::create_dir_all(dir).map_err(|e| tr!("dossier {} : {e}", "folder {}: {e}", dir.display()))?;
     let prog = if cfg!(windows) { "explorer" } else if cfg!(target_os = "macos") { "open" } else { "xdg-open" };
-    let mut c = std::process::Command::new(prog).arg(dir).spawn().map_err(|e| tr!("ouverture impossible ({e}) : {}", "cannot open ({e}): {}", dir.display()))?;
+    // Sous LXQt, xdg-open lance pcmanfm-qt puis, s'il n'aime pas son code de retour, un
+    // navigateur en plus : on s'adresse directement au gestionnaire de fichiers.
+    let lxqt = cfg!(target_os = "linux") && std::env::var("XDG_CURRENT_DESKTOP").is_ok_and(|d| d.to_lowercase().contains("lxqt"));
+    let run = |prog: &str| std::process::Command::new(prog).arg(dir).spawn();
+    let started = if lxqt { run("pcmanfm-qt").or_else(|_| run(prog)) } else { run(prog) };
+    let mut c = started.map_err(|e| tr!("ouverture impossible ({e}) : {}", "cannot open ({e}): {}", dir.display()))?;
     std::thread::spawn(move || c.wait());
     Ok(())
 }
